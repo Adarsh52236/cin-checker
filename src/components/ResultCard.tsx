@@ -1,14 +1,17 @@
-import type { CheckResult, DecodedField } from '../lib';
+import type { DecodedField, IdentifierCheckResult } from '../lib';
 
 interface ResultCardProps {
-  result: CheckResult;
+  result: IdentifierCheckResult;
   lineNumber: number;
 }
 
-function formatField(field: DecodedField<string | number>): {
+function formatField(field?: DecodedField<string | number>): {
   text: string;
   muted: boolean;
 } {
+  if (!field) {
+    return { text: 'Not encoded', muted: true };
+  }
   if (field.status === 'decoded') {
     const codeSuffix =
       field.code && String(field.value) !== field.code ? ` (${field.code})` : '';
