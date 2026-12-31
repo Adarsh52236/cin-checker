@@ -192,3 +192,15 @@ Requested removing the dashed empty-state box ("Paste one or more CIN / LLPIN nu
 
 **Assistant:**  
 Removed the dashed empty-state block from `src/App.tsx` and adjusted spacing in `src/components/PortalGuide.tsx` so `<PortalGuide />` sits directly below the hero section when no results are shown.
+
+---
+
+## 16. Tightened Info Cards & Boosted UI Contrast
+
+**User:**  
+Requested shorter, clearer info cards with stronger visual appeal and higher overall UI contrast.
+
+**Assistant:**  
+Updated `src/components/PortalGuide.tsx`, `src/App.tsx`, `src/components/ResultCard.tsx`, and `src/index.css`:
+- Shortened all card copy to crisp 1-sentence descriptions with `CIN ANATOMY`, numbered `01`/`02`/`03` step badges, category tags (`KYB`, `Audit`, `Ops`, `Lookup`), and hover accents.
+- Increased UI contrast across backgrounds (`bg-slate-100/80` vs. white cards), borders (`border-slate-300`), headings (`text-slate-950`), secondary text (`text-slate-700`/`text-slate-600`), purple accents (`purple-700`/`purple-800`), and status badges.

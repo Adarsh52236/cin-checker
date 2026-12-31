@@ -68,40 +68,40 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-slate-100/80 text-slate-950 flex flex-col">
       {/* Minimalist Top Bar */}
-      <header className="sticky top-0 z-10 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-slate-300/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-600 text-sm font-bold text-white shadow-xs"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-700 text-sm font-bold text-white shadow-xs"
             >
               C
             </span>
-            <span className="text-base font-bold tracking-tight text-slate-900">
-              CIN<span className="text-purple-600">Check</span>
+            <span className="text-base font-bold tracking-tight text-slate-950">
+              CIN<span className="text-purple-700">Check</span>
             </span>
           </div>
-          <span className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
+          <span className="hidden sm:inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
             MCA CIN &amp; LLPIN Validator
           </span>
         </div>
       </header>
 
       {/* Hero + Paste Area */}
-      <section className="bg-plus-grid border-b border-slate-200/70 px-4 py-10 sm:px-6 sm:py-14">
+      <section className="bg-plus-grid border-b border-slate-300/80 px-4 py-10 sm:px-6 sm:py-14">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Company numbers, <span className="text-purple-600">decoded.</span>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+            Company numbers, <span className="text-purple-700">decoded.</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-600 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-slate-700 sm:text-base">
             Paste CINs or LLPINs below — one per line — to validate formats and
             inspect registration details instantly.
           </p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-md shadow-purple-950/5 sm:p-5">
+        <div className="mx-auto mt-8 max-w-3xl rounded-2xl border border-slate-300 bg-white p-4 shadow-md shadow-purple-950/10 sm:p-5">
           <label htmlFor="identifier-input" className="sr-only">
             CIN or LLPIN list, one per line
           </label>
@@ -112,7 +112,7 @@ export function App() {
             rows={5}
             spellCheck={false}
             placeholder={'L17110MH1973PLC019786\nU72200KA2020PTC123456\nAAA-1234'}
-            className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20"
+            className="w-full resize-y rounded-xl border border-slate-300 bg-slate-50/70 p-3.5 font-mono text-sm text-slate-950 placeholder:text-slate-500 focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-600/20"
           />
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
@@ -120,7 +120,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleTryExample}
-                className="rounded-lg bg-purple-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-purple-700 active:bg-purple-800 transition-colors cursor-pointer"
+                className="rounded-lg bg-purple-700 px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-purple-800 active:bg-purple-900 transition-colors cursor-pointer"
               >
                 Try an example
               </button>
@@ -128,13 +128,13 @@ export function App() {
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
               )}
             </div>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs font-medium text-slate-600">
               Supports 21-char CIN &amp; LLPIN (AAA-1234)
             </span>
           </div>
@@ -146,37 +146,37 @@ export function App() {
         {results.length > 0 && (
           <div className="mb-10 border-b border-slate-200/80 pb-10">
             {/* Summary Bar */}
-            <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-300 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-5">
                 <div>
-                  <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                     Total
                   </span>
-                  <span className="text-lg font-bold text-slate-900">
+                  <span className="text-lg font-bold text-slate-950">
                     {summary.total}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] font-medium uppercase tracking-wider text-emerald-600">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
                     Valid
                   </span>
-                  <span className="text-lg font-bold text-emerald-700">
+                  <span className="text-lg font-bold text-emerald-800">
                     {summary.valid}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[11px] font-medium uppercase tracking-wider text-rose-600">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-rose-700">
                     Invalid
                   </span>
-                  <span className="text-lg font-bold text-rose-700">
+                  <span className="text-lg font-bold text-rose-800">
                     {summary.invalid}
                   </span>
                 </div>
-                <div className="border-l border-slate-200 pl-3 sm:pl-5">
-                  <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                <div className="border-l border-slate-300 pl-3 sm:pl-5">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                     Breakdown
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-slate-700">
+                  <span className="text-xs sm:text-sm font-semibold text-slate-800">
                     {summary.companies} Company · {summary.llps} LLP
                   </span>
                 </div>
@@ -186,7 +186,7 @@ export function App() {
               <div
                 role="tablist"
                 aria-label="Filter results"
-                className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 self-start sm:self-auto"
+                className="inline-flex rounded-xl border border-slate-300 bg-slate-100 p-1 self-start sm:self-auto"
               >
                 {(
                   [
@@ -201,10 +201,10 @@ export function App() {
                     role="tab"
                     aria-selected={filter === key}
                     onClick={() => setFilter(key)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       filter === key
-                        ? 'bg-white text-purple-700 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
+                        ? 'bg-white text-purple-800 shadow-xs'
+                        : 'text-slate-700 hover:text-slate-950'
                     }`}
                   >
                     {label}

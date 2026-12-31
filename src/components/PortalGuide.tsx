@@ -1,46 +1,53 @@
 const CIN_SEGMENTS = [
-  { chars: 'L', label: 'Listing', desc: 'L = Listed, U = Unlisted' },
-  { chars: '17110', label: 'Industry (NIC)', desc: '5-digit business sector' },
+  { chars: 'L', label: 'Listing', desc: 'Listed (L) or Unlisted (U)' },
+  { chars: '17110', label: 'Industry', desc: '5-digit NIC sector code' },
   { chars: 'MH', label: 'State / RoC', desc: 'Registrar jurisdiction' },
-  { chars: '1973', label: 'Year', desc: 'Year of incorporation' },
-  { chars: 'PLC', label: 'Entity Type', desc: 'PTC, PLC, OPC, NPL, etc.' },
-  { chars: '019786', label: 'Serial No.', desc: '6-digit RoC registration' },
+  { chars: '1973', label: 'Year', desc: 'Incorporation year' },
+  { chars: 'PLC', label: 'Entity Type', desc: 'PTC, PLC, OPC, NPL…' },
+  { chars: '019786', label: 'Serial No.', desc: '6-digit RoC number' },
 ];
 
 const HOW_IT_WORKS = [
   {
     step: '01',
-    title: 'Paste one or many lines',
-    body: 'Drop a single CIN/LLPIN or paste an entire column from a spreadsheet—one identifier per line. Lowercase letters and extra spaces are normalized automatically.',
+    tag: 'Paste',
+    title: 'Drop your list',
+    body: 'Paste one ID or a full column—spaces and casing are cleaned automatically.',
   },
   {
     step: '02',
-    title: 'Instant browser-side decoding',
-    body: 'Every line is checked locally against MCA 21-character CIN and 7-character LLPIN rules (including updated RoC codes) with zero data leaving your device.',
+    tag: 'Validate',
+    title: 'Instant local check',
+    body: 'Verified in your browser against MCA rules and 2026 RoC codes. Nothing leaves your device.',
   },
   {
     step: '03',
-    title: 'Spot typos before they cost you',
-    body: 'Valid Companies and LLPs are decoded into readable fields, while invalid entries highlight the exact segment—length, state code, year, or format—that needs fixing.',
+    tag: 'Review',
+    title: 'Clear results',
+    body: 'Valid IDs decode into readable fields; typos pinpoint the exact broken segment.',
   },
 ];
 
 const PORTAL_USES = [
   {
-    title: 'Vendor & KYB Onboarding',
-    body: 'Verify that a supplier, partner, or merchant provided a structurally valid CIN or LLPIN before running paid MCA/KYB API lookups.',
+    tag: 'KYB',
+    title: 'Vendor Onboarding',
+    body: 'Catch invalid IDs before running paid MCA or KYB API checks.',
   },
   {
-    title: 'Compliance & Invoice Audits',
-    body: 'Cross-check CINs printed on invoices, letterheads, and statutory documents under Section 12(3)(c) of the Companies Act, 2013.',
+    tag: 'Audit',
+    title: 'Invoice & Compliance',
+    body: 'Verify CINs on invoices and filings under Section 12(3)(c).',
   },
   {
-    title: 'Bulk List Cleanup',
-    body: 'Filter valid vs. invalid registration numbers across large batches before importing records into your CRM, ERP, or accounting tool.',
+    tag: 'Ops',
+    title: 'Spreadsheet Cleanup',
+    body: 'Separate valid vs. invalid rows before CRM or ERP imports.',
   },
   {
-    title: 'Quick Entity Profiling',
-    body: 'Immediately tell whether an entity is a Listed/Unlisted Company or an LLP, along with its state of registration, sector, and age.',
+    tag: 'Lookup',
+    title: 'Entity Profiling',
+    body: 'Spot Company vs. LLP, state, sector, and age at a glance.',
   },
 ];
 
@@ -48,39 +55,37 @@ export function PortalGuide() {
   return (
     <section
       aria-label="About CINCheck and how it works"
-      className="space-y-10"
+      className="space-y-8"
     >
       {/* What is a CIN / LLPIN */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full bg-purple-50 px-2.5 py-0.5 text-xs font-semibold text-purple-700 border border-purple-200/70">
-            What this portal decodes
-          </span>
-          <h2 className="mt-2.5 text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-            Anatomy of a 21-character CIN vs. LLPIN
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
-            India&apos;s Ministry of Corporate Affairs (MCA) issues a{' '}
-            <strong className="font-semibold text-slate-800">21-character CIN</strong>{' '}
-            to registered companies and a{' '}
-            <strong className="font-semibold text-slate-800">7-character LLPIN</strong>{' '}
-            (e.g., <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">AAA-1234</code>) to Limited Liability Partnerships. Every CIN encodes six facts:
+      <div className="rounded-2xl border border-slate-300/90 bg-white p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="inline-flex items-center rounded-full bg-purple-700 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-white">
+              CIN ANATOMY
+            </span>
+            <h2 className="mt-2 text-lg sm:text-xl font-bold tracking-tight text-slate-950">
+              What a 21-character CIN tells you
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm font-medium text-slate-700">
+            LLPs use a 7-char LLPIN (<code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-900 border border-slate-300">AAA-1234</code>)
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {CIN_SEGMENTS.map((seg) => (
             <div
               key={seg.label}
-              className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3 transition-colors hover:border-purple-300 hover:bg-purple-50/40"
             >
-              <code className="inline-block rounded bg-white px-2 py-0.5 font-mono text-xs font-bold text-purple-700 border border-purple-200/60">
+              <code className="inline-block rounded-md bg-purple-100 px-2 py-0.5 font-mono text-xs font-bold text-purple-900 border border-purple-300/80">
                 {seg.chars}
               </code>
-              <div className="mt-2 text-xs font-semibold text-slate-900">
+              <div className="mt-2 text-xs font-bold text-slate-950">
                 {seg.label}
               </div>
-              <div className="mt-0.5 text-[11px] text-slate-500">
+              <div className="mt-0.5 text-[11px] text-slate-600">
                 {seg.desc}
               </div>
             </div>
@@ -90,22 +95,27 @@ export function PortalGuide() {
 
       {/* How it works */}
       <div>
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-          How this portal works
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-950">
+          How it works
         </h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-3 grid gap-4 md:grid-cols-3">
           {HOW_IT_WORKS.map((item) => (
             <div
               key={item.step}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-2xl border border-slate-300/90 bg-white p-5 shadow-sm transition-all hover:border-purple-300 hover:shadow-md"
             >
-              <span className="font-mono text-xs font-bold text-purple-600">
-                STEP {item.step}
-              </span>
-              <h3 className="mt-1.5 text-sm font-semibold text-slate-900">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-purple-700 font-mono text-xs font-bold text-white">
+                  {item.step}
+                </span>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 border border-slate-200">
+                  {item.tag}
+                </span>
+              </div>
+              <h3 className="mt-3 text-sm font-bold text-slate-950">
                 {item.title}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-700">
                 {item.body}
               </p>
             </div>
@@ -115,19 +125,22 @@ export function PortalGuide() {
 
       {/* Common uses */}
       <div>
-        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-950">
           Where teams use CINCheck
         </h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PORTAL_USES.map((use) => (
             <div
               key={use.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-2xl border border-slate-300/90 bg-white p-5 shadow-sm transition-all hover:border-purple-300 hover:shadow-md"
             >
-              <h3 className="text-sm font-semibold text-slate-900">
+              <span className="inline-block rounded-md bg-purple-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-purple-800 border border-purple-200">
+                {use.tag}
+              </span>
+              <h3 className="mt-2.5 text-sm font-bold text-slate-950">
                 {use.title}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-600">
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-700">
                 {use.body}
               </p>
             </div>
