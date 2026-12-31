@@ -159,3 +159,36 @@ now i want to add all the chat into a md file named Markdown_File.md and each ne
 
 **Assistant:**  
 Created `Markdown_File.md` with the complete chat history through turn 12, and will append each subsequent turn in this chat session to `Markdown_File.md`.
+
+---
+
+## 13. Vercel Build Fix After Reset (`366ade1`)
+
+**User:**  
+Reported the same `tsc -b` error on Vercel commit `366ade1` (`ResultCard.tsx` still importing `CheckResult` instead of `IdentifierCheckResult` after the git reset).
+
+**Assistant:**  
+Re-applied the fix in `src/components/ResultCard.tsx` (`IdentifierCheckResult` + optional `DecodedField` handling in `formatField`) and provided the `git add` / `git commit` / `git push origin main` commands to trigger a clean Vercel build.
+
+---
+
+## 14. Added Portal Explanation & Uses Section
+
+**User:**  
+Requested adding an explanation and practical uses of the portal below the hero section so users understand what CIN/LLPIN numbers mean and how the portal works.
+
+**Assistant:**  
+Created `src/components/PortalGuide.tsx` and rendered it in `src/App.tsx` below the results/empty state, covering:
+- Visual 6-segment breakdown of a 21-character CIN vs. 7-character LLPIN
+- 3-step explanation of how the browser-side validator works
+- 4 real-world use cases (Vendor & KYB Onboarding, Compliance & Invoice Audits, Bulk List Cleanup, Quick Entity Profiling)
+
+---
+
+## 15. Removed Empty-State Dashed Box
+
+**User:**  
+Requested removing the dashed empty-state box ("Paste one or more CIN / LLPIN numbers above, or click Try an example...") below the hero section.
+
+**Assistant:**  
+Removed the dashed empty-state block from `src/App.tsx` and adjusted spacing in `src/components/PortalGuide.tsx` so `<PortalGuide />` sits directly below the hero section when no results are shown.

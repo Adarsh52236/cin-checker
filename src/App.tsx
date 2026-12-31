@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { checkIdentifiersBatch } from './lib';
+import { PortalGuide } from './components/PortalGuide';
 import { ResultCard } from './components/ResultCard';
 
 const EXAMPLE_INPUT = [
@@ -142,8 +143,8 @@ export function App() {
 
       {/* Summary & Results */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
-        {results.length > 0 ? (
-          <>
+        {results.length > 0 && (
+          <div className="mb-10 border-b border-slate-200/80 pb-10">
             {/* Summary Bar */}
             <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
               <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-5">
@@ -222,22 +223,10 @@ export function App() {
                 />
               ))}
             </div>
-          </>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-8 text-center">
-            <p className="text-sm text-slate-500">
-              Paste one or more CIN / LLPIN numbers above, or click{' '}
-              <button
-                type="button"
-                onClick={handleTryExample}
-                className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-2 cursor-pointer"
-              >
-                Try an example
-              </button>{' '}
-              to see decoded results.
-            </p>
           </div>
         )}
+
+        <PortalGuide />
       </main>
     </div>
   );
