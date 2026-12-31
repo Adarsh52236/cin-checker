@@ -204,3 +204,81 @@ Requested shorter, clearer info cards with stronger visual appeal and higher ove
 Updated `src/components/PortalGuide.tsx`, `src/App.tsx`, `src/components/ResultCard.tsx`, and `src/index.css`:
 - Shortened all card copy to crisp 1-sentence descriptions with `CIN ANATOMY`, numbered `01`/`02`/`03` step badges, category tags (`KYB`, `Audit`, `Ops`, `Lookup`), and hover accents.
 - Increased UI contrast across backgrounds (`bg-slate-100/80` vs. white cards), borders (`border-slate-300`), headings (`text-slate-950`), secondary text (`text-slate-700`/`text-slate-600`), purple accents (`purple-700`/`purple-800`), and status badges.
+
+---
+
+## 17. Stretched Layout with 3cm Window Margins
+
+**User:**  
+Requested stretching the sections while keeping a `3cm` distance from each side of the window and preserving component proportions.
+
+**Assistant:**  
+Updated `src/App.tsx` containers (`<header>`, hero `<section>` + paste card, and `<main>`) from fixed `max-w-5xl`/`max-w-3xl` to `w-full px-4 sm:px-8 md:px-[3cm]` so desktop/laptop views stretch cleanly with `3cm` side margins while phones remain responsive and all internal grid ratios stay unchanged.
+
+---
+
+## 18. Narrowed Hero Paste Card by 6cm on Both Sides
+
+**User:**  
+Requested reducing the width of the hero paste input block by `6cm` on both sides.
+
+**Assistant:**  
+Updated the hero paste card in `src/App.tsx` from `w-full` to `md:mx-12 lg:mx-[6cm]`, reducing its width by `6cm` on each side on desktop/laptop while keeping phone and tablet widths responsive.
+
+---
+
+## 19. Full-Window Hero Height (~5cm Vertical Padding)
+
+**User:**  
+Requested increasing the hero section height to cover the entire window (~5cm).
+
+**Assistant:**  
+Updated the hero `<section>` in `src/App.tsx` with `min-h-[calc(100vh-3.75rem)] flex flex-col justify-center` and `lg:py-[5cm]` so it fills the full viewport height below the sticky header and centers the hero content with ~5cm vertical breathing room on desktop.
+
+---
+
+## 20. Scaled Hero Typography
+
+**User:**  
+Requested increasing the size of the hero headline (`Company numbers, decoded.`) and subtitle to fit the full-window hero section proportionally.
+
+**Assistant:**  
+Updated `src/App.tsx` hero text sizing:
+- `<h1>` scaled to `text-4xl sm:text-5xl lg:text-6xl` inside `max-w-4xl`
+- Subtitle `<p>` scaled to `text-base sm:text-lg lg:text-xl` inside `max-w-2xl` with `mt-4` and `mt-10` spacing before the paste card.
+
+---
+
+## 21. Aligned Hero & Header to Uploaded Desktop Reference
+
+**User:**  
+Provided an updated desktop reference screenshot and asked to use it as a reference.
+
+**Assistant:**  
+Updated `src/index.css` and `src/App.tsx` to match the reference's proportions and visual feel (with original CINCheck branding/copy):
+- Refined `.bg-plus-grid` with a soft lavender + warm peach radial glow over the subtle `+` grid.
+- Added section anchor links (`CIN Anatomy`, `How it works`, `Use cases`) and a right-aligned `Try an example` button in the header.
+- Centered a compact `max-w-2xl` elevated input card with a clean top bar, followed by `Try:` pill chips (`Listed CIN`, `Sample LLPIN`, `Mixed Batch (9 lines)`) and a centered purple scroll pill (`See how CIN decoding works ↓`).
+
+---
+
+## 22. Added Smooth Scrolling to Decoded Results & Guide
+
+**User:**  
+Requested a smooth scrolling effect for `View decoded results`.
+
+**Assistant:**  
+Added `html { scroll-behavior: smooth; }` in `src/index.css`, `scrollIntoView({ behavior: 'smooth', block: 'start' })` on the hero scroll pill in `src/App.tsx`, and `scroll-mt-20` on `#results-section` and `#portal-guide` so the sticky header doesn't overlap the scrolled target.
+
+---
+
+## 23. Redesigned Guide Sections with Chart & Distinct Interactive UIs
+
+**User:**  
+Requested a modern chart-based design for the CIN Anatomy section and distinct UI logic for each section below it.
+
+**Assistant:**  
+Redesigned `src/components/PortalGuide.tsx` with three distinct interactive layouts:
+1. **CIN Anatomy Chart:** Interactive proportional 21-character segmented bar (`L` | `17110` | `MH` | `1973` | `PLC` | `019786`), live Segment Inspector, and 21-character horizontal allocation bar chart.
+2. **How It Works:** Connected 3-stage processing pipeline (`Normalize Input` → `Validate MCA Rules` → `Structured Output`) with directional flow indicators and sample transformations.
+3. **Where Teams Use CINCheck:** Interactive use-case switcher (`KYB`, `Audit`, `Ops`, `Lookup`) paired with a dark-contrast live workflow preview card.
