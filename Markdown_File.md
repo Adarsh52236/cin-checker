@@ -282,3 +282,13 @@ Redesigned `src/components/PortalGuide.tsx` with three distinct interactive layo
 1. **CIN Anatomy Chart:** Interactive proportional 21-character segmented bar (`L` | `17110` | `MH` | `1973` | `PLC` | `019786`), live Segment Inspector, and 21-character horizontal allocation bar chart.
 2. **How It Works:** Connected 3-stage processing pipeline (`Normalize Input` → `Validate MCA Rules` → `Structured Output`) with directional flow indicators and sample transformations.
 3. **Where Teams Use CINCheck:** Interactive use-case switcher (`KYB`, `Audit`, `Ops`, `Lookup`) paired with a dark-contrast live workflow preview card.
+
+---
+
+## 24. Troubleshooting Vercel Deployment Showing Previous UI
+
+**User:**  
+Reported that the updated hero UI is visible on `localhost` but Vercel is still showing the previous UI.
+
+**Assistant:**  
+Provided steps to verify `git status` / push all modified files (`src/App.tsx`, `src/index.css`, `src/components/PortalGuide.tsx`), confirm the latest Vercel deployment status is `Ready` (not a failed `tsc -b` build falling back to an older deployment), and hard-refresh (`Ctrl + Shift + R`).

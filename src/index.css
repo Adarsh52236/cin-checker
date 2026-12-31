@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 @layer utilities {
   .bg-plus-grid {
+    background-color: #ffffff;
     background-image:
-      radial-gradient(circle at 18% 15%, rgba(147, 51, 234, 0.14), transparent 44%),
-      radial-gradient(circle at 82% 22%, rgba(236, 72, 153, 0.12), transparent 42%),
-      url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 14v8M14 18h8' stroke='%2394a3b8' stroke-width='1' stroke-opacity='0.38' stroke-linecap='round'/%3E%3C/svg%3E");
+      radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.14), transparent 45%),
+      radial-gradient(circle at 85% 25%, rgba(251, 146, 60, 0.12), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(192, 132, 252, 0.10), transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='36' height='36' viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M18 14v8M14 18h8' stroke='%2394a3b8' stroke-width='1' stroke-opacity='0.34' stroke-linecap='round'/%3E%3C/svg%3E");
   }
 }
